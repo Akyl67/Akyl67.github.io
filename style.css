@@ -1,0 +1,148 @@
+/* ===================================================
+   style.css  -  Personal Research Profile
+   Change colors, fonts, and spacing below to make it yours.
+   =================================================== */
+
+/* ---------- Color Variables ----------
+   Change these six values to instantly re-theme the page. */
+:root {
+  --bg-color:       #f4f6f9;       /* page background         */
+  --card-bg:        #ffffff;       /* card / section background */
+  --text-color:     #2d3748;       /* main text               */
+  --heading-color:  #1a202c;       /* headings                */
+  --accent-color:   #3b82f6;       /* links, highlights       */
+  --muted-color:    #718096;       /* subtitles, footer       */
+  --border-radius:  12px;          /* rounded corners         */
+  --shadow:         0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Reset ----------
+   Browsers add default spacing; this levels the playing field. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Body ---------- */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.7;
+  padding: 0 1rem;
+}
+
+/* ---------- Wrapper ----------
+   Keeps everything centered and no wider than 720 px. */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+header {
+  max-width: 720px;
+  margin: 3rem auto 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  color: var(--heading-color);
+  letter-spacing: -1px;
+}
+
+.tagline {
+  color: var(--muted-color);
+  font-size: 1.15rem;
+  margin-top: 0.3rem;
+}
+
+/* ---------- Card Sections ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 2rem 2.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.card h2 {
+  color: var(--heading-color);
+  font-size: 1.45rem;
+  margin-bottom: 0.8rem;
+  /* Small colored bar under the heading */
+  border-left: 4px solid var(--accent-color);
+  padding-left: 0.7rem;
+}
+
+.card p {
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Lists ---------- */
+.card ul {
+  list-style: none;          /* remove default bullets */
+  padding-left: 0;
+}
+
+.card ul li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+/* Custom bullet using the accent color */
+.card ul li::before {
+  content: "▹";
+  color: var(--accent-color);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* ---------- Skill Badges ----------
+   Skills display as pill-shaped tags in a flex row. */
+.skill-grid {
+  display: flex;
+  flex-wrap: wrap;           /* wrap to next line if too many */
+  gap: 0.6rem;
+}
+
+.skill-badge {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;       /* pill shape */
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* ---------- Highlight Card ----------
+   The SRP Goal card stands out with a tinted background. */
+.card.highlight {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+/* ---------- Mobile ----------
+   On narrow screens, tone down font sizes and padding. */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    padding: 1.4rem 1.2rem;
+  }
+}
